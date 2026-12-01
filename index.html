@@ -85,9 +85,9 @@ const IMAGES = {       // paste image URLs (or data: URIs) here; leave "" for a 
   surprisingPost: "",
   posts: ["", "", "", "", ""],
   voices: ["", ""],
-  members: { Amir: "theme-amir.jpeg", "Laila Shaker": "", Naya: "", Adam: "", Kenzy: "" },
+  members: { Amir: "theme-amir.jpeg", "Laila": "", Naya: "", Adam: "", Kenzy: "" },
 };
-const MEMBERS = ["Amir", "Laila Shaker", "Naya", "Adam","Kenzy" ];
+const MEMBERS = ["Amir", "Laila", "Naya", "Adam","Kenzy" ];
 const CREATIVE_ITEMS = [ // swap or add items freely
   { front: "Study-session carousel at 11:40 PM with neatly stacked notes and warm desk lighting.", back: "Three hours of staring at the same paragraph, re-reading lines, and wondering if I'm actually retaining anything." },
   { front: "Highlight reel of travel, campus events, and upbeat weekend snapshots.", back: "Quiet mornings, missed routines, and the ordinary weeks that don't fit into a clean caption." },
@@ -189,7 +189,7 @@ function Documentary() {
     <${Head} title="Mini-Documentary" sub="Set VIDEO_URL at the top of the code to load the film." />
     <div className="frame">${src ? html`<iframe src=${src} title="Team 1 mini-documentary" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen></iframe>` : html`<${Slot} label="[EMBED: paste YouTube or Google Drive link into VIDEO_URL]" />`}</div>
     <div className="beats">${beats.map(([b, c]) => html`<div key=${b} style=${{ borderColor: c }}><h4>${b}</h4><${Ph}>[TEAM AUTHORED: 1–2 sentences, timestamp]<//></div>`)}</div>
-    <div className="two"><div className="card"><h3>Credits</h3><${Ph}>[TEAM AUTHORED: roles for Kenzy, Laila Shaker, Naya, Adam, Amir; music/media credits]<//></div>
+    <div className="two"><div className="card"><h3>Credits</h3><${Ph}>[TEAM AUTHORED: roles for Kenzy, Laila, Naya, Adam, Amir; music/media credits]<//></div>
     <div className="card"><h3>Captions / accessibility note</h3><${Ph}>[TEAM AUTHORED: caption or transcript availability]<//></div></div>
   </div>`;
 }
