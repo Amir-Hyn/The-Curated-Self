@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Curated Self · Team 1 · CORE 1010</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F2EB;--ink:#1E1D1B;--card:#FBF9F4;--line:#D9D3C5;--mute:#6B675E;--terra:#E56B4F;--green:#3B5229;--ochre:#E0AD37;--cobalt:#2B4C8C;--link:#2B4C8C;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E1D1B;--ink:#F5F2EB;--card:#2A2825;--line:#47433B;--mute:#A9A395;--link:#8FA9DC;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1E1D1B;--ink:#F5F2EB;--card:#2A2825;--line:#47433B;--mute:#A9A395;--link:#8FA9DC;color-scheme:dark}
+html{height:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3,h4{font-family:Fraunces,Georgia,'Times New Roman',serif;line-height:1.12;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(2.6rem,7vw,5.2rem);letter-spacing:-.02em}h2{font-size:clamp(1.9rem,4vw,2.8rem)}h3{font-size:1.3rem}h4{font-size:1.05rem}
+p{margin:0 0 .8em}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:2px solid var(--ink)}
+.bar{max-width:1120px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 20px}
+.brand{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:1.1rem;margin-right:auto;color:var(--ink);text-decoration:none}
+nav.links{display:flex;gap:2px}
+nav.links a{padding:7px 11px;color:var(--ink);text-decoration:none;font-size:.9rem;border-bottom:3px solid transparent}
+nav.links a:hover{border-color:var(--ochre)}nav.links a.on{border-color:var(--terra);font-weight:600}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{border:2px solid var(--ink);background:transparent;padding:7px 14px;cursor:pointer;border-radius:999px;font-size:.88rem;font-weight:500}
+.btn:hover,.btn.on{background:var(--ink);color:var(--bg)}
+.burger{display:none}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+main{max-width:1120px;margin:auto;padding:36px 20px 80px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1.5px solid var(--line);padding:20px;border-radius:4px}
+.card.acc{border-left:8px solid var(--terra)}
+.hero{display:grid;gap:36px;grid-template-columns:1.2fr 1fr;align-items:start}
+.dq{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:clamp(1.3rem,2.6vw,1.9rem);border-left:6px solid var(--ochre);padding-left:18px;margin:22px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:4px 12px;border-radius:999px;background:var(--green);color:#F5F2EB;font-size:.85rem}
+.chip:nth-child(2n){background:var(--cobalt)}.chip:nth-child(3n){background:var(--terra)}
+.slot{display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed var(--mute);color:var(--mute);background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(224,173,55,.12) 12px 24px);padding:14px;font-size:.88rem;min-height:140px;width:100%;overflow:hidden}
+.slot img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{color:var(--terra);font-size:.92rem;border:1px dashed var(--terra);padding:8px 10px;margin:0 0 10px;background:rgba(229,107,79,.07)}
+.lbl{font-weight:600;font-size:.88rem;color:var(--mute);margin:12px 0 4px}
+.sec-head{border-bottom:2px solid var(--ink);margin-bottom:26px;padding-bottom:8px}
+.sec-head h2{margin:0}.sec-head p{color:var(--mute);margin:6px 0 0}
+.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin:28px 0}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vs>div{padding:12px;border-top:6px solid var(--cobalt);background:var(--bg)}.vs>div+div{border-color:var(--terra)}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.tags label{font-size:.82rem;color:var(--mute);display:flex;flex-direction:column;gap:2px}
+select,input,textarea{background:var(--bg);border:1.5px solid var(--ink);padding:6px 8px;border-radius:3px}
+.frame{position:relative;aspect-ratio:16/9;background:#1E1D1B;border:2px solid var(--ink)}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame .slot{position:absolute;inset:0;height:100%;background:#2A2825;color:#D9D3C5}
+.beats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:22px}
+.beats>div{padding:14px;border-top:8px solid;background:var(--card)}
+.flip{cursor:pointer;text-align:left;width:100%;min-height:220px;background:var(--card);border:2px solid var(--ink);padding:18px;border-radius:4px}
+.flip.rev{background:var(--ink);color:var(--bg)}.flip .tg{font-size:.8rem;font-weight:600;color:var(--terra)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.cnt{font-family:Fraunces,Georgia,serif;font-size:2.6rem;color:var(--terra);line-height:1}
+.src{display:grid;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+.src pre{white-space:pre-wrap;margin:0;font:inherit;background:var(--card);padding:10px;border:1px solid var(--line)}
+.check{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:min(300px,calc(100vw - 32px));background:var(--ink);color:var(--bg);padding:16px;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.check label{display:flex;gap:8px;align-items:center;padding:3px 0;cursor:pointer;font-size:.92rem}
+.check h4{margin-bottom:8px}
+.foot{border-top:2px solid var(--ink);margin-top:50px;padding-top:12px;color:var(--mute);font-size:.88rem}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.burger{display:inline-block}
+nav.links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--bg);border-bottom:2px solid var(--ink);padding:8px 20px 14px}
+nav.links.open{display:flex}}
+@media (prefers-reduced-motion:no-preference){.flip{transition:background .25s,color .25s}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const { useState, useEffect } = React;
+const html = htm.bind(React.createElement);
+
+/* ============ CONFIG: EDIT THIS BLOCK ============ */
+const VIDEO_URL = "";  // YouTube (watch / youtu.be / embed) or Google Drive (.../file/d/ID/view) link
+const IMAGES = {       // paste image URLs (or data: URIs) here; leave "" for a placeholder
+  surprisingPost: "",
+  posts: ["", "", "", "", ""],
+  voices: ["", ""],
+  members: { Amir: "theme-amir.jpeg", "Laila Shaker": "", Naya: "", Adam: "", Kenzy: "" },
+};
+const MEMBERS = ["Amir", "Laila Shaker", "Naya", "Adam","Kenzy" ];
+const CREATIVE_ITEMS = [ // swap or add items freely
+  { front: "Study-session carousel at 11:40 PM with neatly stacked notes and warm desk lighting.", back: "Three hours of staring at the same paragraph, re-reading lines, and wondering if I'm actually retaining anything." },
+  { front: "Highlight reel of travel, campus events, and upbeat weekend snapshots.", back: "Quiet mornings, missed routines, and the ordinary weeks that don't fit into a clean caption." },
+  { front: "Polished group photo where everyone looks effortless and put-together.", back: "Ten retakes, awkward angles, and picking the shot that makes the moment look smoother than it felt." },
+  { front: "Late-night quote repost about staying focused and moving forward.", back: "Trying to talk myself into calm and direction while feeling pulled in five directions at once." },
+];
+const FRAMINGS = {
+  reveal: { title: "Real or Curated?", cta: "Tap a card to see what sits behind the post.", front: "Posted", back: "Behind the post", pledge: "Before your next post or story, pause for ten seconds and ask if you're sharing to connect or just to perform." },
+  
+};
+const SOURCES = [
+  { type: "Scholarly / library source", n: 2 }, { type: "Course text", n: 1 }, { type: "Primary source (post, clip, or statement)", n: 1 },
+];
+/* ================================================== */
+
+const SECTIONS = [["home","Home"],["research","Research & Analysis"],["voices","Voices"],["documentary","Mini-Documentary"],["creative","Creative Piece"],["theme","Theme for Me"],["sources","Sources"]];
+
+const embedUrl = (u) => {
+  if (!u) return "";
+  let m = u.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
+  if (m) return "https://www.youtube.com/embed/" + m[1];
+  m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+  if (m) return "https://drive.google.com/file/d/" + m[1] + "/preview";
+  return u;
+};
+const Ph = ({ children }) => html`<p className="ph">${children}</p>`;
+const Slot = ({ label, src, ratio }) => html`<div className="slot" style=${ratio ? { aspectRatio: ratio } : null}>${src ? html`<img src=${src} alt=${label} />` : label}</div>`;
+const Head = ({ title, sub }) => html`<div className="sec-head"><h2>${title}</h2>${sub && html`<p>${sub}</p>`}</div>`;
+
+function Home() {
+  return html`<div>
+    <div className="hero">
+      <div>
+        <p className="chips"><span className="chip">CORE 1010 · The Identity Lab</span><span className="chip">Team 1</span></p>
+        <h1>The Curated Self</h1>
+        <p className="dq">Who are we performing for online, and what happens to the self we don’t post?</p>
+        <div className="chips">${MEMBERS.map((m) => html`<span className="chip" key=${m}>${m}</span>`)}</div>
+      </div>
+      <div className="card acc">
+        <h3>1 Surprising Post</h3>
+        <${Slot} label="[MEDIA: image of the surprising post]" src=${IMAGES.surprisingPost} ratio="4/3" />
+        <p className="lbl">Caption</p><${Ph}>[TEAM AUTHORED: 1 sentence caption]<//>
+        <p className="lbl">Hook</p><${Ph}>[TEAM AUTHORED: 2–3 sentence hook for the class]<//>
+      </div>
+    </div>
+    <div className="two"><div className="card"><h3>Project overview</h3><${Ph}>The Curated Self explores how we present ourselves online and how that image can differ from who we really are. Surrounded by filters, posts, and constant comparison, we often feel pressure to fit in and seek approval. Our project looks at the difference between the perfect lives we share and the reality we keep private. Through research, student voices, visual storytelling, and personal reflections inspired by Langston Hughes and identity theory, we explore one main question: how much of our online identity truly reflects who we are?<//></div>
+    <div className="card"><h3>What to look at first</h3><${Ph}>Begin with Research & Analysis to understand how Goffman, Hughes, and identity theory connect to the way we present ourselves online. Then, check out Voices and our Mini-Documentary to hear real student experiences and perspectives. Finally, explore our Creative Piece and Theme for Me, where we bring everything together through creativity and personal reflection<//></div></div>
+  </div>`;
+}
+
+function Research() {
+  const concepts = ["Front stage / back stage (Goffman)", "The looking-glass self"];
+  return html`<div>
+    <${Head} title="Research & Analysis" sub="Five public posts, read for what they show and what they hide." />
+    <div className="grid">${IMAGES.posts.map((src, i) => html`<div className="card" key=${i}>
+      <h3>Post ${i + 1}</h3>
+      <${Slot} label="[MEDIA: platform + post visual]" src=${src} ratio="4/3" />
+      <p className="lbl">Platform / post details</p><${Ph}>[TEAM AUTHORED: platform, date, account type]<//>
+      <p className="lbl">What is shown</p><${Ph}>[TEAM AUTHORED: 40–60 words]<//>
+      <p className="lbl">What is hidden</p><${Ph}>[TEAM AUTHORED: 40–60 words]<//>
+      <p className="lbl">Audience / performance note</p><${Ph}>[TEAM AUTHORED: 30–50 words]<//>
+    </div>`)}</div>
+    <div className="two">
+      <div className="card acc"><h3>Studies on social media and self-image</h3>
+        <${Ph}>[TEAM AUTHORED: 150–200 words — summarize findings in your own words; cite in Sources]<//>
+        <${Ph}>[TEAM AUTHORED: 60–80 words — how the studies connect to your five posts]<//></div>
+      <div className="card acc" style=${{ borderLeftColor: "var(--cobalt)" }}><h3>Course concepts applied</h3>
+        ${concepts.map((c) => html`<div key=${c}><h4>${c}</h4><${Ph}>[TEAM AUTHORED: 80–100 words — define the concept and apply it to a specific post]<//></div>`)}</div>
+    </div>
+  </div>`;
+}
+
+function Voices() {
+  const [st, setSt] = useState([{ c: "Pending", a: "Anonymous" }, { c: "Pending", a: "Anonymous" }]);
+  const set = (i, k, v) => setSt(st.map((s, j) => (j === i ? { ...s, [k]: v } : s)));
+  return html`<div>
+    <${Head} title="Voices" sub="Two ethical interviews: the posted self next to the real self." />
+    <div className="grid" style=${{ gridTemplateColumns: "repeat(auto-fit,minmax(340px,1fr))" }}>${[0, 1].map((i) => html`<div className="card acc" key=${i}>
+      <h3>Interview ${i + 1}</h3>
+      <div className="tags">
+        <label>Consent<select value=${st[i].c} onChange=${(e) => set(i, "c", e.target.value)}><option>Pending</option><option>Written consent obtained</option><option>Verbal consent obtained</option></select></label>
+        <label>Identity<select value=${st[i].a} onChange=${(e) => set(i, "a", e.target.value)}><option>Anonymous</option><option>Pseudonym</option><option>Named with permission</option></select></label>
+      </div>
+      <${Slot} label="[MEDIA: optional anonymized visual / audio waveform]" src=${IMAGES.voices[i]} ratio="16/7" />
+      <p className="lbl">Interviewee profile</p><${Ph}>[TEAM AUTHORED: 1–2 sentences, anonymized]<//>
+      <div className="vs" style=${{ marginTop: 12 }}>
+        <div><h4>Posted self</h4><${Ph}>[TEAM AUTHORED: quote + 30 words]<//></div>
+        <div><h4>Real self</h4><${Ph}>[TEAM AUTHORED: quote + 30 words]<//></div>
+      </div>
+      <p className="lbl">Key takeaway</p><${Ph}>[TEAM AUTHORED: 50–70 words, linked to a course concept]<//>
+    </div>`)}</div>
+  </div>`;
+}
+
+function Documentary() {
+  const src = embedUrl(VIDEO_URL);
+  const beats = [["Hook", "var(--terra)"], ["Real Voices", "var(--cobalt)"], ["Findings", "var(--green)"], ["Call to Action", "var(--ochre)"]];
+  return html`<div>
+    <${Head} title="Mini-Documentary" sub="Set VIDEO_URL at the top of the code to load the film." />
+    <div className="frame">${src ? html`<iframe src=${src} title="Team 1 mini-documentary" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen></iframe>` : html`<${Slot} label="[EMBED: paste YouTube or Google Drive link into VIDEO_URL]" />`}</div>
+    <div className="beats">${beats.map(([b, c]) => html`<div key=${b} style=${{ borderColor: c }}><h4>${b}</h4><${Ph}>[TEAM AUTHORED: 1–2 sentences, timestamp]<//></div>`)}</div>
+    <div className="two"><div className="card"><h3>Credits</h3><${Ph}>[TEAM AUTHORED: roles for Kenzy, Laila Shaker, Naya, Adam, Amir; music/media credits]<//></div>
+    <div className="card"><h3>Captions / accessibility note</h3><${Ph}>[TEAM AUTHORED: caption or transcript availability]<//></div></div>
+  </div>`;
+}
+
+function Creative() {
+  const [mode, setMode] = useState("reveal");
+  const [open, setOpen] = useState({});
+  const [seen, setSeen] = useState(0);
+  const [pledges, setPledges] = useState(0);
+  const [text, setText] = useState("");
+  const [done, setDone] = useState(false);
+  const f = FRAMINGS[mode];
+  const toggle = (i) => { if (!open[i]) setSeen((n) => n + 1); setOpen({ ...open, [i]: !open[i] }); };
+  return html`<div>
+    <${Head} title="Creative Piece" sub=${f.cta} />
+    <h3>${f.title}</h3>
+    <div className="grid">${CREATIVE_ITEMS.map((it, i) => html`<button key=${i} className=${"flip" + (open[i] ? " rev" : "")} onClick=${() => toggle(i)} aria-pressed=${!!open[i]}>
+      <span className="tg">${open[i] ? f.back : f.front}</span><p style=${{ marginTop: 10 }}>${open[i] ? it.back : it.front}</p></button>`)}</div>
+    <div className="two">
+      <div className="card"><div className="cnt">${seen}</div><p>cards revealed this visit</p><div className="cnt">${pledges}</div><p>visitor pledges this session</p></div>
+      <div className="card acc"><h3>Do one thing differently</h3><${Ph}>${f.pledge}<//>
+        ${done ? html`<p><strong>Pledge recorded.</strong> Thank you.</p>` : html`<div style=${{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <input style=${{ flex: 1, minWidth: 160 }} value=${text} onChange=${(e) => setText(e.target.value)} placeholder="Write your pledge" aria-label="Your pledge" />
+          <button className="btn" onClick=${() => { if (text.trim()) { setPledges(pledges + 1); setDone(true); } }}>Pledge</button></div>`}
+      </div>
+    </div>
+  </div>`;
+}
+
+function Theme() {
+  const [who, setWho] = useState(MEMBERS[0]);
+  return html`<div>
+    <${Head} title="Theme for Me" sub="One creative piece per member, linked to Hughes and a course concept." />
+    <div className="tabs" role="tablist">${MEMBERS.map((m) => html`<button key=${m} role="tab" aria-selected=${who === m} className=${"btn" + (who === m ? " on" : "")} onClick=${() => setWho(m)}>${m}</button>`)}</div>
+    <div className="hero card acc">
+      <${Slot} label=${"[MEDIA: " + who + "’s collage, poem, or photo]"} src=${IMAGES.members[who]} ratio="4/3" />
+      <div><h3>${who}</h3>
+<p className="lbl">Piece title and medium</p>${who === "Amir" ? html`<p>The Campus Uniform</p>` : html`<${Ph}>[TEAM AUTHORED: title, collage / poem / photo]<//>`}
+        <p className="lbl">Statement</p>${who === "Amir" ? html`<p>In The Campus Uniform, a l'aroma cup and a blank phone screen sit in front of my headphones, water bottle, and backpack these objects are the unspoken student starter pack. Together, they reflect collective identity: shared campus habits and visible symbols signal belonging to the same student group, while the private effort and headspace behind the screen remain unposted. Like the speaker in Langston Hughes’s "Theme for English B," who questions where his individual truth ends and the expectations of his surroundings begin, these everyday items show how fitting into a shared crowd shapes what we present outward.</p>` : html`<${Ph}>[INDIVIDUAL AUTHORED: ~100 words — connect your piece to Hughes and one course concept]<//>`}
+      </div>
+    </div>
+  </div>`;
+}
+
+function Sources() {
+  const [copied, setCopied] = useState("");
+  const copy = async (t, k) => { try { await navigator.clipboard.writeText(t); setCopied(k); setTimeout(() => setCopied(""), 1500); } catch (e) { setCopied("Select the text and copy manually"); } };
+  let n = 0;
+  return html`<div>
+    <${Head} title="Sources" sub="Paste final references here, then copy each into the Team 1_Website Text document." />
+    ${SOURCES.flatMap((s) => Array.from({ length: s.n }, (_, i) => { n++; return { ...s, key: "s" + n, i }; })).map((s) => {
+      const t = "[TEAM AUTHORED: full reference in required citation style — " + s.type + "]";
+      return html`<div className="src" key=${s.key}><h4>${s.type}</h4><pre>${t}</pre>
+        <div><button className="btn" onClick=${() => copy(t, s.key)}>${copied === s.key ? "Copied" : "Copy"}</button></div></div>`;
+    })}
+    <${Ph}>[Add more slots by editing SOURCES in the config block]<//>
+  </div>`;
+}
+
+const VIEWS = { home: Home, research: Research, voices: Voices, documentary: Documentary, creative: Creative, theme: Theme, sources: Sources };
+
+function App() {
+  const read = () => { const h = location.hash.slice(1); return VIEWS[h] ? h : "home"; };
+  const [cur, setCur] = useState(read);
+  const [menu, setMenu] = useState(false);
+  const [pres, setPres] = useState(false);
+  const [done, setDone] = useState({});
+  useEffect(() => { const f = () => { setCur(read()); setMenu(false); window.scrollTo(0, 0); }; window.addEventListener("hashchange", f); return () => window.removeEventListener("hashchange", f); }, []);
+  const View = VIEWS[cur];
+  const idx = SECTIONS.findIndex((s) => s[0] === cur);
+  const go = (d) => { const s = SECTIONS[idx + d]; if (s) location.hash = s[0]; };
+  const count = Object.values(done).filter(Boolean).length;
+  return html`<div>
+    <header className="nav"><div className="bar">
+      <a className="brand" href="#home">The Curated Self</a>
+      <nav className=${"links" + (menu ? " open" : "")} aria-label="Sections">${SECTIONS.map(([id, t]) => html`<a key=${id} href=${"#" + id} className=${cur === id ? "on" : ""}>${t}</a>`)}</nav>
+      <button className=${"btn" + (pres ? " on" : "")} onClick=${() => setPres(!pres)} aria-pressed=${pres}>Presenter mode</button>
+      <button className="btn burger" onClick=${() => setMenu(!menu)} aria-expanded=${menu} aria-label="Menu">Menu</button>
+    </div></header>
+    <main><${View} />
+      <div className="foot" style=${{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
+        <span>CORE 1010 · Team 1 </span>
+        <span><button className="btn" disabled=${idx < 1} onClick=${() => go(-1)}>Previous</button> <button className="btn" disabled=${idx > SECTIONS.length - 2} onClick=${() => go(1)}>Next</button></span>
+      </div>
+    </main>
+    ${pres && html`<aside className="check" aria-label="Section checklist"><h4>Section checklist · ${count}/${SECTIONS.length}</h4>
+      ${SECTIONS.map(([id, t]) => html`<label key=${id}><input type="checkbox" checked=${!!done[id]} onChange=${() => setDone({ ...done, [id]: !done[id] })} /><a href=${"#" + id} style=${{ color: "inherit" }}>${t}</a></label>`)}
+      <button className="btn" style=${{ marginTop: 8, color: "var(--bg)", borderColor: "var(--bg)" }} onClick=${() => setDone({})}>Reset</button></aside>`}
+  </div>`;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
+</script>
+</body>
+</html>
