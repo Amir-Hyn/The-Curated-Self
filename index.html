@@ -73,7 +73,7 @@ nav.links.open{display:flex}}
 <body>
 <div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
 <script>
 const { useState, useEffect } = React;
@@ -85,9 +85,9 @@ const IMAGES = {       // paste image URLs (or data: URIs) here; leave "" for a 
   surprisingPost: "Homepage.mp4",
   posts: ["", "", "", "", ""],
   voices: ["", ""],
-  members: { Amir: "theme-amir.jpeg", "Laila": "", Naya:"theme-naya.jpeg", Adam: "", Kenzy: "" },
+  members: { Amir: "theme-amir.jpeg", "Laila": "", Naya: "theme-naya.jpeg", Adam: "", Kenzy: "" },
 };
-const MEMBERS = ["Amir", "Laila", "Naya", "Adam","Kenzy" ];
+const MEMBERS = ["Amir", "Laila", "Naya", "Adam", "Kenzy"];
 const CREATIVE_ITEMS = [ // swap or add items freely
   { front: "Study-session carousel at 11:40 PM with neatly stacked notes and warm desk lighting.", back: "Three hours of staring at the same paragraph, re-reading lines, and wondering if I'm actually retaining anything." },
   { front: "Highlight reel of travel, campus events, and upbeat weekend snapshots.", back: "Quiet mornings, missed routines, and the ordinary weeks that don't fit into a clean caption." },
@@ -96,7 +96,6 @@ const CREATIVE_ITEMS = [ // swap or add items freely
 ];
 const FRAMINGS = {
   reveal: { title: "Real or Curated?", cta: "Tap a card to see what sits behind the post.", front: "Posted", back: "Behind the post", pledge: "Before your next post or story, pause for ten seconds and ask if you're sharing to connect or just to perform." },
-  
 };
 const SOURCES = [
   { type: "Scholarly / library source", n: 2 }, { type: "Course text", n: 1 }, { type: "Primary source (post, clip, or statement)", n: 1 },
@@ -115,7 +114,7 @@ const embedUrl = (u) => {
 };
 const Ph = ({ children }) => html`<p className="ph">${children}</p>`;
 const Slot = ({ label, src, ratio }) => html`<div className="slot" style=${ratio ? { aspectRatio: ratio } : null}>${src ? (src.endsWith(".mp4") ? html`<video src=${src} controls playsinline style=${{ width: "100%", height: "100%", objectFit: "contain", background: "#000" }}></video>` : html`<img src=${src} alt=${label} />`) : label}</div>`;
-  const Head = ({ title, sub }) => html`<div className="sec-head"><h2>${title}</h2>${sub && html`<p>${sub}</p>`}</div>`;
+const Head = ({ title, sub }) => html`<div className="sec-head"><h2>${title}</h2>${sub && html`<p>${sub}</p>`}</div>`;
 
 function Home() {
   return html`<div>
@@ -129,12 +128,13 @@ function Home() {
       <div className="card acc">
         <h3>1 Surprising Post</h3>
         <${Slot} label="[MEDIA: image of the surprising post]" src=${IMAGES.surprisingPost} ratio="4/3" />
-        <p className="lbl">Caption</p><${Ph}> "Shame Release (:" <//>
+        <p className="lbl">Caption</p><${Ph}>"Shame Release (:"<//>
         <p className="lbl">Hook</p><${Ph}>What we see on TikTok is not always the reality, as social media often portrays an idealized version of everyday life. This video reveals the contrast between a perfectly presented room and its real, untidy state. A living room isn’t always spotless, nor is a kitchen always clean. So, do we strive for an influencer lifestyle, mistaking their carefully curated content for the standard of reality?<//>
       </div>
     </div>
     <div className="two"><div className="card"><h3>Project overview</h3><${Ph}>The Curated Self explores how we present ourselves online and how that image can differ from who we really are. Surrounded by filters, posts, and constant comparison, we often feel pressure to fit in and seek approval. Our project looks at the difference between the perfect lives we share and the reality we keep private. Through research, student voices, visual storytelling, and personal reflections inspired by Langston Hughes and identity theory, we explore one main question: how much of our online identity truly reflects who we are?<//></div>
-    <div className="card"><h3>What to look at first</h3><${Ph}>Begin with Research & Analysis to understand how Goffman, Hughes, and identity theory connect to the way we present ourselves online. Then, check out Voices and our Mini-Documentary to hear real student experiences and perspectives. Finally, explore our Creative Piece and Theme for Me, where we bring everything together through creativity and personal reflection<//></div></div>;
+    <div className="card"><h3>What to look at first</h3><${Ph}>Begin with Research & Analysis to understand how Goffman, Hughes, and identity theory connect to the way we present ourselves online. Then, check out Voices and our Mini-Documentary to hear real student experiences and perspectives. Finally, explore our Creative Piece and Theme for Me, where we bring everything together through creativity and personal reflection<//></div></div>
+  </div>`;
 }
 
 function Research() {
@@ -218,45 +218,20 @@ function Creative() {
   </div>`;
 }
 
-const THEME_DATA = {
-  Amir: {
-    title: "The Campus Uniform",
-    statement: "In The Campus Uniform, a l'aroma cup and a blank phone screen sit in front of my headphones, water bottle, and backpack these objects are the unspoken student starter pack. Together, they reflect collective identity: shared campus habits and visible symbols signal belonging to the same student group, while the private effort and headspace behind the screen remain unposted. Like the speaker in Langston Hughes’s Theme for English B, who questions where his individual truth ends and the expectations of his surroundings begin, these everyday items show how fitting into a shared crowd shapes what we present outward."
-  },
-  Laila: {
-    title: "",     // paste Laila's title & medium here
-    statement: ""  // paste Laila's ~100-word statement here
-  },
-  Naya: {
-    title: "Curated Public Persona",     // paste Naya's title & medium here
-    statement: "This photo of one bedroom in two states, tidy for the public and cluttered when private, illustrates Goffman’s front stage and back stage in digital life. Presenting an organized space online hides everyday mess to chase an unrealistic utopia, fueling constant comparison as social media denormalizes off-days. Like Langston Hughes’s “The Weary Blues,” where a performer plays for an audience before collapsing into quiet exhaustion out of sight, the image captures the strain of maintaining a curated public persona while living an unpolished reality when the camera turns off."  // paste Naya's ~100-word statement here
-  },
-  Adam: {
-    title: "",     // paste Adam's title & medium here
-    statement: ""  // paste Adam's ~100-word statement here
-  },
-  Kenzy: {
-    title: "",     // paste Kenzy's title & medium here
-    statement: ""  // paste Kenzy's ~100-word statement here
-  }
-};
-
 function Theme() {
   const [who, setWho] = useState(MEMBERS[0]);
-  const entry = THEME_DATA[who] || {};
   return html`<div>
     <${Head} title="Theme for Me" sub="One creative piece per member, linked to Hughes and a course concept." />
     <div className="tabs" role="tablist">${MEMBERS.map((m) => html`<button key=${m} role="tab" aria-selected=${who === m} className=${"btn" + (who === m ? " on" : "")} onClick=${() => setWho(m)}>${m}</button>`)}</div>
     <div className="hero card acc">
       <${Slot} label=${"[MEDIA: " + who + "’s collage, poem, or photo]"} src=${IMAGES.members[who]} ratio="4/3" />
       <div><h3>${who}</h3>
-        <p className="lbl">Piece title and medium</p>${entry.title ? html`<p>${entry.title}</p>` : html`<${Ph}>[TEAM AUTHORED: title, collage / poem / photo]<//>`}
-        <p className="lbl">Statement</p>${entry.statement ? html`<p>${entry.statement}</p>` : html`<${Ph}>[INDIVIDUAL AUTHORED: ~100 words — connect your piece to Hughes and one course concept]<//>`}
+        <p className="lbl">Piece title and medium</p>${who === "Amir" ? html`<p>The Campus Uniform</p>` : who === "Naya" ? html`<p>Curated Public Persona</p>` : html`<${Ph}>[TEAM AUTHORED: title, collage / poem / photo]<//>`}
+        <p className="lbl">Statement</p>${who === "Amir" ? html`<p>In The Campus Uniform, a l'aroma cup and a blank phone screen sit in front of my headphones, water bottle, and backpack these objects are the unspoken student starter pack. Together, they reflect collective identity: shared campus habits and visible symbols signal belonging to the same student group, while the private effort and headspace behind the screen remain unposted. Like the speaker in Langston Hughes’s "Theme for English B," who questions where his individual truth ends and the expectations of his surroundings begin, these everyday items show how fitting into a shared crowd shapes what we present outward.</p>` : who === "Naya" ? html`<p>This photo of one bedroom in two states, tidy for the public and cluttered when private, illustrates Goffman’s front stage and back stage in digital life. Presenting an organized space online hides everyday mess to chase an unrealistic utopia, fueling constant comparison as social media denormalizes off-days. Like Langston Hughes’s “The Weary Blues,” where a performer plays for an audience before collapsing into quiet exhaustion out of sight, the image captures the strain of maintaining a curated public persona while living an unpolished reality when the camera turns off.</p>` : html`<${Ph}>[INDIVIDUAL AUTHORED: ~100 words — connect your piece to Hughes and one course concept]<//>`}
       </div>
     </div>
   </div>`;
 }
-  
 
 function Sources() {
   const [copied, setCopied] = useState("");
