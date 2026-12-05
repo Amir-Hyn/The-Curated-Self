@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Curated Self · Team 1 · CORE 1010</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF4E3;--ink:#1A1326;--card:#FFFFFF;--line:#E9DCC3;--mute:#6A5F78;--bd:#1A1326;--sh:#1A1326;
+--terra:#FF3D7F;--green:#17C3A0;--ochre:#FFC531;--cobalt:#5B3DF5;--on:#1A1326;--oncob:#FFFFFF;--hl:#FFD84D;--hl2:#FF9DBD;--focus:#5B3DF5;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15101F;--ink:#FFF4E3;--card:#211A33;--line:#3A2F55;--mute:#B7ABCB;--bd:#5E4F8F;--sh:#06030C;--cobalt:#9B8AFF;--oncob:#15101F;--hl:rgba(255,197,49,.38);--hl2:rgba(255,61,127,.5);--focus:#FFC531;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15101F;--ink:#FFF4E3;--card:#211A33;--line:#3A2F55;--mute:#B7ABCB;--bd:#5E4F8F;--sh:#06030C;--cobalt:#9B8AFF;--oncob:#15101F;--hl:rgba(255,197,49,.38);--hl2:rgba(255,61,127,.5);--focus:#FFC531;color-scheme:dark}
+html{height:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;min-height:100%;color:var(--ink);font:400 17px/1.65 'DM Sans',system-ui,-apple-system,Segoe UI,sans-serif;
+background-color:var(--bg);
+background-image:radial-gradient(circle at 6% -4%,color-mix(in srgb,var(--terra) 24%,transparent),transparent 36%),radial-gradient(circle at 104% 10%,color-mix(in srgb,var(--cobalt) 22%,transparent),transparent 34%),radial-gradient(color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 1.5px);
+background-size:auto,auto,26px 26px;background-attachment:fixed,fixed,scroll}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;line-height:1.08;margin:0 0 .5em;font-weight:800;letter-spacing:-.025em}
+h1{font-size:clamp(3.2rem,10vw,6.8rem);letter-spacing:-.05em;line-height:.92;margin-bottom:.3em}
+h2{font-size:clamp(2.1rem,4.6vw,3.3rem);letter-spacing:-.035em}
+h3{font-size:1.4rem;font-weight:700}h4{font-size:1.1rem;font-weight:700}
+.hl{background:linear-gradient(transparent 56%,var(--hl2) 56% 92%,transparent 92%);padding:0 .06em;margin:0 -.06em}
+p{margin:0 0 .85em}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:2px solid var(--bd)}
+.bar{max-width:1200px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 24px}
+.brand{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:1.25rem;letter-spacing:-.03em;margin-right:auto;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand::before{content:"";width:18px;height:18px;border-radius:50%;background:conic-gradient(var(--terra),var(--ochre),var(--green),var(--cobalt),var(--terra));border:2px solid var(--bd)}
+nav.links{display:flex;gap:4px}
+nav.links a{padding:8px 14px;color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:500;border-radius:999px;border:2px solid transparent}
+nav.links a:hover{background:var(--ochre);color:var(--on);border-color:var(--bd)}
+nav.links a.on{background:var(--ink);color:var(--bg);font-weight:700}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{border:2px solid var(--bd);background:var(--card);padding:9px 18px;cursor:pointer;border-radius:999px;font-size:.9rem;font-weight:600;box-shadow:3px 3px 0 var(--sh)}
+.btn:hover{background:var(--ochre);color:var(--on);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--sh)}
+.btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--sh)}
+.btn.on{background:var(--terra);color:var(--on)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:3px 3px 0 var(--sh);background:var(--card);color:inherit}
+.burger{display:none}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+main{max-width:1200px;margin:auto;padding:52px 24px 100px}
+.grid{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.card{--sc:var(--sh);background:var(--card);border:2px solid var(--bd);padding:26px;border-radius:22px;box-shadow:7px 7px 0 var(--sc)}
+.card.acc{--sc:var(--terra)}
+.grid>.card:nth-child(4n+1){--sc:var(--terra)}.grid>.card:nth-child(4n+2){--sc:var(--cobalt)}.grid>.card:nth-child(4n+3){--sc:var(--green)}.grid>.card:nth-child(4n){--sc:var(--ochre)}
+.two>.card:nth-child(1){--sc:var(--ochre)}.two>.card:nth-child(2){--sc:var(--cobalt)}
+.hero{display:grid;gap:56px;grid-template-columns:1.15fr 1fr;align-items:start;padding-top:8px}
+.dq{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.18;position:relative;padding-left:24px;margin:26px 0 32px;letter-spacing:-.01em}
+.dq::before{content:"";position:absolute;left:0;top:.15em;bottom:.15em;width:7px;border-radius:7px;background:linear-gradient(var(--terra),var(--cobalt))}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:6px 16px;border-radius:999px;background:var(--green);color:var(--on);font-size:.9rem;font-weight:700;border:2px solid var(--bd);box-shadow:2px 2px 0 var(--sh)}
+.chip:nth-child(2n){background:var(--cobalt);color:var(--oncob)}.chip:nth-child(3n){background:var(--terra);color:var(--on)}
+.chip:nth-child(odd){transform:rotate(-1.8deg)}.chip:nth-child(even){transform:rotate(1.6deg)}
+.slot{display:flex;align-items:center;justify-content:center;text-align:center;border:2px solid var(--bd);border-radius:16px;color:var(--mute);background:repeating-linear-gradient(135deg,transparent 0 12px,color-mix(in srgb,var(--ochre) 22%,transparent) 12px 24px);padding:16px;font-size:.9rem;min-height:140px;width:100%;overflow:hidden}
+.slot img{width:100%;height:100%;object-fit:cover;display:block}
+.slot.post{min-height:0;padding:0;border:2px solid var(--bd);background:#0E1217;margin-bottom:6px}
+.slot.post img{height:auto;max-height:480px;object-fit:contain}
+.grid.posts{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.ph{color:var(--ink);font-size:.96rem;border:0;border-left:6px solid var(--terra);border-radius:12px;padding:12px 16px;margin:0 0 12px;background:color-mix(in srgb,var(--terra) 9%,transparent)}
+.lbl{font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt);margin:18px 0 5px}
+.sec-head{margin-bottom:40px}
+.sec-head h2{display:inline;margin:0;background:linear-gradient(transparent 58%,var(--hl) 58% 92%,transparent 92%);padding:0 .12em;margin-left:-.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sec-head p{color:var(--mute);margin:16px 0 0;font-size:1.05rem;max-width:60ch}
+.two{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin:44px 0}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vs>div{padding:16px;border:2px solid var(--bd);border-top:8px solid var(--cobalt);border-radius:14px;background:color-mix(in srgb,var(--cobalt) 11%,var(--card))}
+.vs>div+div{border-top-color:var(--terra);background:color-mix(in srgb,var(--terra) 11%,var(--card))}
+.vs p{font-size:.95rem}
+.tags{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 18px}
+.tags label{font-size:.78rem;font-weight:600;color:var(--mute);display:flex;flex-direction:column;gap:4px}
+select,input,textarea{background:var(--card);border:2px solid var(--bd);padding:9px 12px;border-radius:12px}
+.frame{position:relative;aspect-ratio:16/9;background:#15101F;border:2px solid var(--bd);border-radius:24px;overflow:hidden;box-shadow:9px 9px 0 var(--terra)}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame .slot{position:absolute;inset:0;height:100%;border:0;border-radius:0;background:#211A33;color:#D9D3C5}
+.beats{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:22px;margin-top:44px}
+.beats>div{padding:20px;border:2px solid var(--bd);border-top:12px solid;border-radius:20px;background:var(--card);box-shadow:5px 5px 0 var(--sh)}
+.flip{cursor:pointer;text-align:left;width:100%;min-height:230px;background:var(--card);border:2px solid var(--bd);padding:24px;border-radius:22px;box-shadow:7px 7px 0 var(--sh);font-size:1rem}
+.flip:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--sh)}
+.flip.rev{background:var(--cobalt);color:var(--oncob);box-shadow:7px 7px 0 var(--terra)}
+.flip .tg{font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--terra)}
+.flip.rev .tg{color:var(--ochre)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.cnt{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:3.6rem;letter-spacing:-.04em;color:var(--terra);line-height:1}
+.src{display:grid;gap:10px;padding:20px 0;border-bottom:2px solid var(--line)}
+.src pre{white-space:pre-wrap;margin:0;font:inherit;background:var(--card);padding:14px 16px;border:2px solid var(--bd);border-radius:14px}
+.check{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;width:min(310px,calc(100vw - 36px));background:var(--ink);color:var(--bg);padding:20px;border:2px solid var(--bd);border-radius:22px;box-shadow:7px 7px 0 var(--terra)}
+.check label{display:flex;gap:10px;align-items:center;padding:4px 0;cursor:pointer;font-size:.94rem}
+.check input{accent-color:var(--terra);width:18px;height:18px}
+.check h4{margin-bottom:10px}
+.foot{border-top:2px solid var(--bd);margin-top:64px;padding-top:18px;color:var(--mute);font-size:.9rem}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:40px}.burger{display:inline-block}.vs{grid-template-columns:1fr}
+main{padding:36px 18px 90px}.bar{padding:10px 18px}
+nav.links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--bg);border-bottom:2px solid var(--bd);padding:10px 18px 16px}
+nav.links.open{display:flex}}
+@media (prefers-reduced-motion:no-preference){
+.btn,.flip{transition:transform .15s,box-shadow .15s,background .2s,color .2s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+main>div:first-child{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const { useState, useEffect } = React;
+const html = htm.bind(React.createElement);
+
+/* ============ CONFIG: EDIT THIS BLOCK ============ */
+const VIDEO_URL = "mini-doc.mp4";  // YouTube (watch / youtu.be / embed) or Google Drive (.../file/d/ID/view) link
+const IMAGES = {       // paste image URLs (or data: URIs) here; leave "" for a placeholder
+  surprisingPost: "Homepage.mp4",
+  voices: ["interview1.mpeg", "interview2.mpeg"],
+  members: { Amir: "theme-amir.jpeg", "Laila": "theme-laila.jpeg", Naya: "theme-naya.jpeg", Adam: "", Kenzy: "" },
+};
+const POSTS = [
+  { img: "post3.jpeg",
+    alt: "Instagram post by @breeelenehan: split image with an edited version on the left (smoother skin, longer lashes) and a “real life” version on the right (visible redness and spots).",
+    details: "Instagram, November 24, 2026, verified public creator (@breeelenehan)",
+    shown: "On the left side, we see smoother skin and longer lashes. On the right side, we see visible redness and spots on her face.",
+    hidden: "What’s hidden is that she uses filters and editing to make herself look perfect.",
+    audience: "This post is for her followers or anyone scrolling on her feed; she calls it a “dose of reality” for them. She displays the front stage on the left by showing us her edited photo, then the back stage on the right by showing us her natural face." },
+  { img: "post1.jpeg",
+    alt: "Instagram post by @rianne.meijer, slide 1 of 2: a woman with sunlit blonde hair and glowing makeup posing close to the camera.",
+    details: "Instagram, July 20, 2019, verified influencer (@rianne.meijer) · carousel slide 1 of 2",
+    shown: "In the first picture, we see a girl posing with sunlight hitting her face, and she appears to have makeup on.",
+    hidden: "However, we cannot tell how many tries the first picture took. Also, we cannot tell if she used any AI tools or filters to enhance her face or hair.",
+    audience: "This post is likely for her followers, since what she wrote in the caption had a playful tone. In the first picture, she displays the front stage." },
+  { img: "post2.jpeg",
+    alt: "Instagram post by @rianne.meijer, slide 2 of 2: the same woman without makeup, chin tucked, photographed from a low angle with a dog on her chest.",
+    details: "Instagram, July 20, 2019, verified influencer (@rianne.meijer) · carousel slide 2 of 2",
+    shown: "In the second picture, the influencer is lying on a couch with her chin tucked, photographed from a low camera angle.",
+    hidden: "The caption (“There are 2 sides to every story… sorry had to do it”) frames this as a joke, but we cannot see the unposted attempts or what was left out of the frame.",
+    audience: "This post is likely for her followers, since what she wrote in the caption had a playful tone. In the second picture, she displays the back stage, a photo of who she naturally is behind the cameras." },
+  { img: "post5.jpeg",
+    alt: "Instagram post by @breeelenehan, slide 3 of 10: a smiling woman holding a pastry in front of the Eiffel Tower, with the text “you’re always so positive & happy!”",
+    details: "Instagram, November 10, 2026, verified public creator (@breeelenehan) · carousel slide 3 of 10",
+    shown: "In this picture, we see the influencer smiling and posing with the Eiffel Tower behind her.",
+    hidden: "What’s hidden is what her true feelings are and that she isn’t “always” positive.",
+    audience: "This post is for her followers or anyone scrolling on her feed. She displays the front stage here by showing us her bright, joyful side." },
+  { img: "post4.jpeg",
+    alt: "Instagram post by @breeelenehan, slide 4 of 10: a collage of five photos of the same woman looking tired, sad or crying, with the text “always???”",
+    details: "Instagram, November 10, 2026, verified public creator (@breeelenehan) · carousel slide 4 of 10",
+    shown: "In this picture, we see her mood change and how she isn’t always positive.",
+    hidden: "These moments are what the previous slide hides: her true feelings behind the comment that she is “always so positive & happy.”",
+    audience: "This post is for her followers or anyone scrolling on her feed. She displays the back stage here by showing us her downsides and bad moments." },
+];
+const MEMBERS = ["Amir", "Laila", "Naya", "Adam","Kenzy" ];
+const CREATIVE_ITEMS = [ // swap or add items freely
+  { front: "Study-session carousel at 11:40 PM with neatly stacked notes and warm desk lighting.", back: "Three hours of staring at the same paragraph, re-reading lines, and wondering if I'm actually retaining anything." },
+  { front: "Highlight reel of travel, campus events, and upbeat weekend snapshots.", back: "Quiet mornings, missed routines, and the ordinary weeks that don't fit into a clean caption." },
+  { front: "Polished group photo where everyone looks effortless and put-together.", back: "Ten retakes, awkward angles, and picking the shot that makes the moment look smoother than it felt." },
+  { front: "Late-night quote repost about staying focused and moving forward.", back: "Trying to talk myself into calm and direction while feeling pulled in five directions at once." },
+];
+const FRAMINGS = {
+  reveal: { title: "Real or Curated?", cta: "Tap a card to see what sits behind the post.", front: "Posted", back: "Behind the post", pledge: "Before your next post or story, pause for ten seconds and ask if you're sharing to connect or just to perform." },
+  
+};
+const SOURCES = [
+  { type: "Scholarly / library source", n: 2 }, { type: "Course text", n: 1 }, { type: "Primary source (post, clip, or statement)", n: 1 },
+];
+/* ================================================== */
+
+const SECTIONS = [["home","Home"],["research","Research & Analysis"],["voices","Voices"],["documentary","Mini-Documentary"],["creative","Creative Piece"],["theme","Theme for Me"],["sources","Sources"]];
+
+const embedUrl = (u) => {
+  if (!u) return "";
+  let m = u.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
+  if (m) return "https://www.youtube.com/embed/" + m[1];
+  m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+  if (m) return "https://drive.google.com/file/d/" + m[1] + "/preview";
+  return u;
+};
+const Ph = ({ children }) => html`<p className="ph">${children}</p>`;
+const Slot = ({ label, src, ratio, cls }) => html`<div className=${"slot" + (cls ? " " + cls : "")} style=${ratio ? { aspectRatio: ratio } : null}>${src ? (/\.(mp4|mpeg|mpg|webm|mov)$/i.test(src) ? html`<video src=${src} controls playsinline style=${{ width: "100%", height: "100%", objectFit: "contain", background: "#000" }}></video>` : html`<img src=${src} alt=${label} />`) : label}</div>`;
+const Head = ({ title, sub }) => html`<div className="sec-head"><h2>${title}</h2>${sub && html`<p>${sub}</p>`}</div>`;
+
+function Home() {
+  return html`<div>
+    <div className="hero">
+      <div>
+        <p className="chips"><span className="chip">CORE 1010 · The Identity Lab</span><span className="chip">Team 1</span></p>
+        <h1>The <span className="hl">Curated</span> Self</h1>
+        <p className="dq">Who are we performing for online, and what happens to the self we don’t post?</p>
+        <div className="chips">${MEMBERS.map((m) => html`<span className="chip" key=${m}>${m}</span>`)}</div>
+      </div>
+      <div className="card acc">
+        <h3>1 Surprising Post</h3>
+        <${Slot} label="[MEDIA: image of the surprising post]" src=${IMAGES.surprisingPost} ratio="4/3" />
+        <p className="lbl">Caption</p><${Ph}> Shame Release <//>
+        <p className="lbl">Hook</p><${Ph}>What’s surprising is that TikTok doesn’t always reflect reality. Behind the perfect images presented on social media lies the truth: rooms get messy, living rooms aren’t always spotless, and kitchens aren’t constantly clean. This video reveals both sides of the same room, reminding us that what influencers portray isn’t necessarily the reality. Do you find yourself striving for the lifestyles they present, believing they are the standard?<//>
+      </div>
+    </div>
+    <div className="two"><div className="card"><h3>Project overview</h3><${Ph}>The Curated Self explores how we present ourselves online and how that image can differ from who we really are. Surrounded by filters, posts, and constant comparison, we often feel pressure to fit in and seek approval. Our project looks at the difference between the perfect lives we share and the reality we keep private. Through research, student voices, visual storytelling, and personal reflections inspired by Langston Hughes and identity theory, we explore one main question: how much of our online identity truly reflects who we are?<//></div>
+    <div className="card"><h3>What to look at first</h3><${Ph}>Begin with Research & Analysis to understand how Goffman, Hughes, and identity theory connect to the way we present ourselves online. Then, check out Voices and our Mini-Documentary to hear real student experiences and perspectives. Finally, explore our Creative Piece and Theme for Me, where we bring everything together through creativity and personal reflection<//></div></div>
+  </div>`;
+}
+
+function Research() {
+  const concepts = ["Front stage / back stage (Goffman)", "The looking-glass self"];
+  return html`<div>
+    <${Head} title="Research & Analysis" sub="Five public posts, read for what they show and what they hide." />
+        <div className="grid posts">${POSTS.map((p, i) => html`<div className="card" key=${i}>
+      <h3>Post ${i + 1}</h3>
+      <${Slot} label=${p.alt} src=${p.img} cls="post" />
+      <p className="lbl">Platform / post details</p><p>${p.details}</p>
+      <p className="lbl">What is shown</p><p>${p.shown}</p>
+      <p className="lbl">What is hidden</p><p>${p.hidden}</p>
+      <p className="lbl">Audience / performance note</p><p>${p.audience}</p>
+    </div>`)}</div>
+    <div className="two">
+      <div className="card acc"><h3>Studies on social media and self-image</h3>
+        <${Ph}>Research on social media and self-image consistently shows that curated feeds, photo editing, and platform incentives shape how people judge themselves and others. Because feeds tend to highlight polished moments, aesthetic consistency, and social approval rather than ordinary daily routines, frequent upward social comparison can lower body satisfaction, increase self-consciousness, and create pressure to project an effortless or upbeat persona. At the same time, creators and everyday users often push back by sharing behind-the-scenes clips, unedited photos, or candid reflections to challenge unrealistic norms. Studies also indicate that knowing a post is curated or edited does not completely stop comparison; repeated exposure to selective imagery can still influence what feels normal or expected regarding appearance, mood, and daily life. Overall, these findings show how social platforms amplify selective self-presentation while leaving out the slower, messier parts of real life that rarely appear on a public feed.<//>
+        <${Ph}>These patterns show up directly across the five analyzed posts from @breeelenehan and @rianne.meijer. Each post pairs or contrasts a curated, polished, or upbeat public presentation—such as smooth skin, glowing makeup, or smiling photos—with candid moments showing skin texture, unposed angles, or emotional exhaustion. Together, they illustrate how selective framing shapes first impressions while hiding the everyday realities behind the screen.<//></div>
+    <div className="card acc" style=${{ borderLeftColor: "var(--cobalt)" }}><h3>Course concepts applied</h3>
+        <div><h4>Front stage / back stage (Goffman)</h4><p>Erving Goffman’s front stage is where people perform polished, socially acceptable roles for an audience, while the back stage is where they drop the performance, prepare, or show unscripted realities. In Post 1 (@breeelenehan's split image), the left side acts as the front stage—presenting smoother skin, longer lashes, and a filtered aesthetic—while the right side opens up the back stage by showing visible redness and spots alongside her "real life" label. Goffman’s concept shows how social media often separates curated public presentation from the unedited reality underneath.</p></div>
+        <div><h4>The looking-glass self</h4><p>Charles Horton Cooley’s looking-glass self means people shape their self-concept by imagining how they appear to others, imagining others’ judgments of that appearance, and feeling emotions like pride or embarrassment in response. In Post 4 (@breeelenehan smiling by the Eiffel Tower with "you’re always so positive & happy!"), the post reflects an external image of constant positivity that viewers expect and project onto her. When paired with Post 5's "always???" collage of sadness and exhaustion, it highlights the gap between external expectations and internal feelings.</p></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function Voices() {
+  const [st, setSt] = useState([{ c: "Verbal consent obtained", a: "Anonymous" }, { c: "Verbal consent obtained", a: "Anonymous" }]);
+  const set = (i, k, v) => setSt(st.map((s, j) => (j === i ? { ...s, [k]: v } : s)));
+  const profiles = [
+    "Anonymous university student (18+, active on Instagram and TikTok), recorded with verbal consent.",
+    "Anonymous university student (18+, active on social feeds), recorded with verbal consent."
+  ];
+  const posted = [
+    "“They’d think I always have my life together. I post study setups, coffee runs, hanging out with friends—basically the highlight reel where everything looks smooth and productive.”",
+    "“Good vibes” and jokes that avoid looking try-hard, tired, or out of sync with what friends expect to see when scrolling past."
+  ];
+  const real = [
+    "“The days I’m exhausted, staring at the same reading for two hours, or my room is a total mess.” Left unposted because everyone else’s highlight reel sets an unspoken standard.",
+    "“It’s still me, just the edited version I’m comfortable letting people judge.” Stress, uncertainty, and slow weeks stay off the feed."
+  ];
+  const takeaways = [
+    "Supports Goffman’s front stage vs. back stage: seeing polished highlight reels sets a benchmark that pressures students to perform a smooth public front while hiding fatigue and mess behind the scenes.",
+    "Connects to Cooley’s looking-glass self and Hughes’s “Theme for English B”: anticipating how peers will judge a post shapes what feels shareable versus what remains private."
+  ];
+  return html`<div>
+    <${Head} title="Voices" sub="Two ethical interviews: the posted self next to the real self." />
+    <div className="grid" style=${{ gridTemplateColumns: "repeat(auto-fit,minmax(340px,1fr))" }}>${[0, 1].map((i) => html`<div className="card acc" key=${i}>
+      <h3>Interview ${i + 1}</h3>
+      <div className="tags">
+        <label>Consent<select value=${st[i].c} onChange=${(e) => set(i, "c", e.target.value)}><option>Pending</option><option>Written consent obtained</option><option>Verbal consent obtained</option></select></label>
+        <label>Identity<select value=${st[i].a} onChange=${(e) => set(i, "a", e.target.value)}><option>Anonymous</option><option>Pseudonym</option><option>Named with permission</option></select></label>
+      </div>
+      <${Slot} label="[MEDIA: optional anonymized visual / audio waveform]" src=${IMAGES.voices[i]} ratio="16/7" />
+      <p className="lbl">Interviewee profile</p><p>${profiles[i]}</p>
+      <div className="vs" style=${{ marginTop: 12 }}>
+        <div><h4>Posted self</h4><p>${posted[i]}</p></div>
+        <div><h4>Real self</h4><p>${real[i]}</p></div>
+      </div>
+      <p className="lbl">Key takeaway</p><p>${takeaways[i]}</p>
+    </div>`)}</div>
+  </div>`;
+}
+
+function Documentary() {
+  const src = embedUrl(VIDEO_URL);
+  const beats = [
+    ["Hook", "var(--terra)", "0:00–0:12 — Opens with curated feeds versus daily life, asking who we perform for online and what happens to the self we don’t post."],
+    ["Real Voices", "var(--cobalt)", "0:12–0:32 — Features clips from interview1.mpeg and interview2.mpeg on highlight-reel pressure, off-camera exhaustion, and filtering posts before sharing."],
+    ["Findings", "var(--green)", "0:32–0:48 — Connects analyzed social posts to Goffman’s front stage vs. back stage, Cooley’s looking-glass self, and Langston Hughes’s poetry."],
+    ["Call to Action", "var(--ochre)", "0:48–1:00 — Asks viewers to pause before posting or scrolling past highlight reels and notice what gets left out of the frame."]
+  ];
+  return html`<div>
+    <${Head} title="Mini-Documentary" sub="Set VIDEO_URL at the top of the code to load the film." />
+    <div className="frame">${src ? html`<iframe src=${src} title="Team 1 mini-documentary" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen></iframe>` : html`<${Slot} label="[EMBED: paste YouTube or Google Drive link into VIDEO_URL]" />`}</div>
+    <div className="beats">${beats.map(([b, c, desc]) => html`<div key=${b} style=${{ borderTopColor: c }}><h4>${b}</h4><p>${desc}</p></div>`)}</div>
+    <div className="two"><div className="card"><h3>Credits</h3><p>Created and assembled for CORE 1010 Team 1 (Amir, with contributions/references involving Laila, Naya, Adam, and Kenzy), featuring anonymous student interviewees (with verbal consent) and public social media examples cited in Sources.</p></div>
+    <div className="card"><h3>Captions / accessibility note</h3><p>On-screen captions and the beat-by-beat summary below are included so the mini-documentary is accessible with or without audio.</p></div></div>
+  </div>`;
+}
+
+function Creative() {
+  const [mode, setMode] = useState("reveal");
+  const [open, setOpen] = useState({});
+  const [seen, setSeen] = useState(0);
+  const [pledges, setPledges] = useState(0);
+  const [text, setText] = useState("");
+  const [done, setDone] = useState(false);
+  const f = FRAMINGS[mode];
+  const toggle = (i) => { if (!open[i]) setSeen((n) => n + 1); setOpen({ ...open, [i]: !open[i] }); };
+  return html`<div>
+    <${Head} title="Creative Piece" sub=${f.cta} />
+    <h3>${f.title}</h3>
+    <div className="grid">${CREATIVE_ITEMS.map((it, i) => html`<button key=${i} className=${"flip" + (open[i] ? " rev" : "")} onClick=${() => toggle(i)} aria-pressed=${!!open[i]}>
+      <span className="tg">${open[i] ? f.back : f.front}</span><p style=${{ marginTop: 10 }}>${open[i] ? it.back : it.front}</p></button>`)}</div>
+    <div className="two">
+      <div className="card"><div className="cnt">${seen}</div><p>cards revealed this visit</p><div className="cnt">${pledges}</div><p>visitor pledges this session</p></div>
+      <div className="card acc"><h3>Do one thing differently</h3><${Ph}>${f.pledge}<//>
+        ${done ? html`<p><strong>Pledge recorded.</strong> Thank you.</p>` : html`<div style=${{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <input style=${{ flex: 1, minWidth: 160 }} value=${text} onChange=${(e) => setText(e.target.value)} placeholder="Write your pledge" aria-label="Your pledge" />
+          <button className="btn" onClick=${() => { if (text.trim()) { setPledges(pledges + 1); setDone(true); } }}>Pledge</button></div>`}
+      </div>
+    </div>
+  </div>`;
+}
+
+function Theme() {
+  const [who, setWho] = useState(MEMBERS[0]);
+  return html`<div>
+    <${Head} title="Theme for Me" sub="One creative piece per member, linked to Hughes and a course concept." />
+    <div className="tabs" role="tablist">${MEMBERS.map((m) => html`<button key=${m} role="tab" aria-selected=${who === m} className=${"btn" + (who === m ? " on" : "")} onClick=${() => setWho(m)}>${m}</button>`)}</div>
+    <div className="hero card acc">
+      <${Slot} label=${"[MEDIA: " + who + "’s collage, poem, or photo]"} src=${IMAGES.members[who]} ratio="4/3" />
+      <div><h3>${who}</h3>
+        <p className="lbl">Piece title and medium</p>${
+          who === "Amir" ? html`<p>The Campus Uniform</p>` :
+          who === "Naya" ? html`<p>Curated Public Persona</p>` :
+          who === "Laila" ? html`<${Ph}>A modern identity shift<//>` :
+          who === "Adam" ? html`<${Ph}>[PASTE ADAM'S TITLE & MEDIUM HERE]<//>` :
+          who === "Kenzy" ? html`<${Ph}>[PASTE KENZY'S TITLE & MEDIUM HERE]<//>` :
+          html`<${Ph}>[TEAM AUTHORED: title, collage / poem / photo]<//>`
+        }
+        <p className="lbl">Statement</p>${
+          who === "Amir" ? html`<p>In The Campus Uniform, a l'aroma cup and a blank phone screen sit in front of my headphones, water bottle, and backpack these objects are the unspoken student starter pack. Together, they reflect collective identity: shared campus habits and visible symbols signal belonging to the same student group, while the private effort and headspace behind the screen remain unposted. Like the speaker in Langston Hughes’s "Theme for English B," who questions where his individual truth ends and the expectations of his surroundings begin, these everyday items show how fitting into a shared crowd shapes what we present outward.</p>` :
+          who === "Naya" ? html`<p>This photo of one bedroom in two states, tidy for the public and cluttered when private, illustrates Goffman’s front stage and back stage in digital life. Presenting an organized space online hides everyday mess to chase an unrealistic utopia, fueling constant comparison as social media denormalizes off-days. Like Langston Hughes’s “The Weary Blues,” where a performer plays for an audience before collapsing into quiet exhaustion out of sight, the image captures the strain of maintaining a curated public persona while living an unpolished reality when the camera turns off.</p>` :
+          who === "Laila" ? html`<${Ph}>This photo shows the difference between what someone posts on Instagram and how they actually are. On the left side, the person seems joyful and neat, while on the right side, the person looks exhausted and unhappy. This image displays the front stage and back stage by showing us how we display ourselves on social media: happy, neat, and outgoing. The back stage shows how we actually are in real life: tired or sad. The person smiling seems to want to show people that her life is perfect and fun. Like the speaker in Hughes's "Theme for English B," who wonders what is true about himself, the womans sides are both part of her because a person has their ups and downs all the time.<//>` :
+          who === "Adam" ? html`<${Ph}>[PASTE ADAM'S STATEMENT HERE]<//>` :
+          who === "Kenzy" ? html`<${Ph}>[PASTE KENZY'S STATEMENT HERE]<//>` :
+          html`<${Ph}>[INDIVIDUAL AUTHORED: ~100 words — connect your piece to Hughes and one course concept]<//>`
+        }
+      </div>
+    </div>
+  </div>`;
+}
+
+function Sources() {
+  const [copied, setCopied] = useState("");
+  const copy = async (t, k) => { try { await navigator.clipboard.writeText(t); setCopied(k); setTimeout(() => setCopied(""), 1500); } catch (e) { setCopied("Select the text and copy manually"); } };
+  const items = [
+    {
+      type: "Course text — Poetry",
+      cite: "Hughes, Langston. “Theme for English B.” The Collected Poems of Langston Hughes, edited by Arnold Rampersad, Vintage Books, 1994."
+    },
+    {
+      type: "Course text — Poetry",
+      cite: "Hughes, Langston. “The Weary Blues.” The Collected Poems of Langston Hughes, edited by Arnold Rampersad, Vintage Books, 1994."
+    },
+    {
+      type: "Theoretical framework — Dramaturgy",
+      cite: "Goffman, Erving. The Presentation of Self in Everyday Life. Anchor Books, 1959."
+    },
+    {
+      type: "Theoretical framework — Identity",
+      cite: "Cooley, Charles Horton. Human Nature and the Social Order. Charles Scribner’s Sons, 1902."
+    },
+    {
+      type: "Primary source — Instagram post",
+      cite: "Lenehan, Bree (@breeelenehan). Split “real life” vs. filtered face comparison post. Instagram, 24 Nov. 2026."
+    },
+    {
+      type: "Primary source — Instagram carousel",
+      cite: "Lenehan, Bree (@breeelenehan). “you’re always so positive & happy!” / “always???” carousel. Instagram, 10 Nov. 2026."
+    },
+    {
+      type: "Primary source — Instagram carousel",
+      cite: "Meijer, Rianne (@rianne.meijer). “There are 2 sides to every story… sorry had to do it” two-slide post. Instagram, 20 July 2019."
+    },
+    {
+      type: "Primary / Interview media",
+      cite: "CORE 1010 Team 1. Anonymous student interviews (interview1.mpeg, interview2.mpeg) and Homepage.mp4, recorded with verbal consent, Fall 2026."
+    }
+  ];
+  return html`<div>
+    <${Head} title="Sources" sub="References for course texts, identity theory, interviews, and analyzed social posts." />
+    ${items.map((s, idx) => {
+      const key = "s" + (idx + 1);
+      return html`<div className="src" key=${key}><h4>${s.type}</h4><pre>${s.cite}</pre>
+        <div><button className="btn" onClick=${() => copy(s.cite, key)}>${copied === key ? "Copied" : "Copy"}</button></div></div>`;
+    })}
+  </div>`;
+}
+
+const VIEWS = { home: Home, research: Research, voices: Voices, documentary: Documentary, creative: Creative, theme: Theme, sources: Sources };
+
+function App() {
+  const read = () => { const h = location.hash.slice(1); return VIEWS[h] ? h : "home"; };
+  const [cur, setCur] = useState(read);
+  const [menu, setMenu] = useState(false);
+  const [pres, setPres] = useState(false);
+  const [done, setDone] = useState({});
+  useEffect(() => { const f = () => { setCur(read()); setMenu(false); window.scrollTo(0, 0); }; window.addEventListener("hashchange", f); return () => window.removeEventListener("hashchange", f); }, []);
+  const View = VIEWS[cur];
+  const idx = SECTIONS.findIndex((s) => s[0] === cur);
+  const go = (d) => { const s = SECTIONS[idx + d]; if (s) location.hash = s[0]; };
+  const count = Object.values(done).filter(Boolean).length;
+  return html`<div>
+    <header className="nav"><div className="bar">
+      <a className="brand" href="#home">The Curated Self</a>
+      <nav className=${"links" + (menu ? " open" : "")} aria-label="Sections">${SECTIONS.map(([id, t]) => html`<a key=${id} href=${"#" + id} className=${cur === id ? "on" : ""}>${t}</a>`)}</nav>
+      <button className=${"btn" + (pres ? " on" : "")} onClick=${() => setPres(!pres)} aria-pressed=${pres}>Presenter mode</button>
+      <button className="btn burger" onClick=${() => setMenu(!menu)} aria-expanded=${menu} aria-label="Menu">Menu</button>
+    </div></header>
+    <main><${View} />
+      <div className="foot" style=${{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
+        <span>CORE 1010 · Team 1 </span>
+        <span><button className="btn" disabled=${idx < 1} onClick=${() => go(-1)}>Previous</button> <button className="btn" disabled=${idx > SECTIONS.length - 2} onClick=${() => go(1)}>Next</button></span>
+      </div>
+    </main>
+    ${pres && html`<aside className="check" aria-label="Section checklist"><h4>Section checklist · ${count}/${SECTIONS.length}</h4>
+      ${SECTIONS.map(([id, t]) => html`<label key=${id}><input type="checkbox" checked=${!!done[id]} onChange=${() => setDone({ ...done, [id]: !done[id] })} /><a href=${"#" + id} style=${{ color: "inherit" }}>${t}</a></label>`)}
+      <button className="btn" style=${{ marginTop: 10, background: "transparent", color: "var(--bg)", borderColor: "var(--bg)", boxShadow: "none" }} onClick=${() => setDone({})}>Reset</button></aside>`}
+  </div>`;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
+</script>
+</body>
+</html>
