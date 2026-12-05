@@ -82,7 +82,7 @@ const html = htm.bind(React.createElement);
 /* ============ CONFIG: EDIT THIS BLOCK ============ */
 const VIDEO_URL = "";  // YouTube (watch / youtu.be / embed) or Google Drive (.../file/d/ID/view) link
 const IMAGES = {       // paste image URLs (or data: URIs) here; leave "" for a placeholder
-  surprisingPost: "",
+  surprisingPost: Homepage.mp4,
   posts: ["", "", "", "", ""],
   voices: ["", ""],
   members: { Amir: "theme-amir.jpeg", "Laila": "", Naya: "", Adam: "", Kenzy: "" },
@@ -114,8 +114,8 @@ const embedUrl = (u) => {
   return u;
 };
 const Ph = ({ children }) => html`<p className="ph">${children}</p>`;
-const Slot = ({ label, src, ratio }) => html`<div className="slot" style=${ratio ? { aspectRatio: ratio } : null}>${src ? html`<img src=${src} alt=${label} />` : label}</div>`;
-const Head = ({ title, sub }) => html`<div className="sec-head"><h2>${title}</h2>${sub && html`<p>${sub}</p>`}</div>`;
+const Slot = ({ label, src, ratio }) => html`<div className="slot" style=${ratio ? { aspectRatio: ratio } : null}>${src ? (src.endsWith(".mp4") ? html`<video src=${src} controls playsinline style=${{ width: "100%", height: "100%", objectFit: "contain", background: "#000" }}></video>` : html`<img src=${src} alt=${label} />`) : label}</div>`;
+  const Head = ({ title, sub }) => html`<div className="sec-head"><h2>${title}</h2>${sub && html`<p>${sub}</p>`}</div>`;
 
 function Home() {
   return html`<div>
