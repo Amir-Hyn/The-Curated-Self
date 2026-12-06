@@ -116,7 +116,7 @@ const VIDEO_URL = "mini-doc.mp4";  // YouTube (watch / youtu.be / embed) or Goog
 const IMAGES = {       // paste image URLs (or data: URIs) here; leave "" for a placeholder
   surprisingPost: "Homepage.mp4",
   voices: ["interview1.mpeg", "interview2.mpeg"],
-  members: { Amir: "theme-amir.jpeg", "Laila": "theme-laila.jpeg", Naya: "theme-naya.jpeg", Adam: "", Kenzy: "" },
+  members: { Amir: "theme-amir.jpeg", "Laila": "theme-laila.jpeg", Naya: "theme-naya.jpeg", Adam: "theme-adam.jpeg", Kenzy: "theme-kenzy.jpeg" },
 };
 const POSTS = [
   { img: "post3.jpeg",
@@ -312,21 +312,21 @@ function Theme() {
     <div className="tabs" role="tablist">${MEMBERS.map((m) => html`<button key=${m} role="tab" aria-selected=${who === m} className=${"btn" + (who === m ? " on" : "")} onClick=${() => setWho(m)}>${m}</button>`)}</div>
     <div className="hero card acc">
       <${Slot} label=${"[MEDIA: " + who + "’s collage, poem, or photo]"} src=${IMAGES.members[who]} ratio="4/3" />
-      <div><h3>${who}</h3>
+     <div><h3>${who}</h3>
         <p className="lbl">Piece title and medium</p>${
           who === "Amir" ? html`<p>The Campus Uniform</p>` :
           who === "Naya" ? html`<p>Curated Public Persona</p>` :
           who === "Laila" ? html`<${Ph}>A modern identity shift<//>` :
-          who === "Adam" ? html`<${Ph}>[PASTE ADAM'S TITLE & MEDIUM HERE]<//>` :
-          who === "Kenzy" ? html`<${Ph}>[PASTE KENZY'S TITLE & MEDIUM HERE]<//>` :
+          who === "Adam" ? html`<${Ph}>Eating habits online vs real life<//>` :
+          who === "Kenzy" ? html`<${Ph}>The Contrast Between Online and Offline Identity<//>` :
           html`<${Ph}>[TEAM AUTHORED: title, collage / poem / photo]<//>`
         }
         <p className="lbl">Statement</p>${
           who === "Amir" ? html`<p>In The Campus Uniform, a l'aroma cup and a blank phone screen sit in front of my headphones, water bottle, and backpack these objects are the unspoken student starter pack. Together, they reflect collective identity: shared campus habits and visible symbols signal belonging to the same student group, while the private effort and headspace behind the screen remain unposted. Like the speaker in Langston Hughes’s "Theme for English B," who questions where his individual truth ends and the expectations of his surroundings begin, these everyday items show how fitting into a shared crowd shapes what we present outward.</p>` :
           who === "Naya" ? html`<p>This photo of one bedroom in two states, tidy for the public and cluttered when private, illustrates Goffman’s front stage and back stage in digital life. Presenting an organized space online hides everyday mess to chase an unrealistic utopia, fueling constant comparison as social media denormalizes off-days. Like Langston Hughes’s “The Weary Blues,” where a performer plays for an audience before collapsing into quiet exhaustion out of sight, the image captures the strain of maintaining a curated public persona while living an unpolished reality when the camera turns off.</p>` :
           who === "Laila" ? html`<${Ph}>This photo shows the difference between what someone posts on Instagram and how they actually are. On the left side, the person seems joyful and neat, while on the right side, the person looks exhausted and unhappy. This image displays the front stage and back stage by showing us how we display ourselves on social media: happy, neat, and outgoing. The back stage shows how we actually are in real life: tired or sad. The person smiling seems to want to show people that her life is perfect and fun. Like the speaker in Hughes's "Theme for English B," who wonders what is true about himself, the womans sides are both part of her because a person has their ups and downs all the time.<//>` :
-          who === "Adam" ? html`<${Ph}>[PASTE ADAM'S STATEMENT HERE]<//>` :
-          who === "Kenzy" ? html`<${Ph}>[PASTE KENZY'S STATEMENT HERE]<//>` :
+          who === "Adam" ? html`<${Ph}>My photo captures the stark contrast between my curated online "front stage" and my unvarnished "back stage" reality, mirroring Erving Goffman’s theory of impression management. On the left, my online persona showcases a balanced meal of rice and protein to project self-discipline and health to my social media audience. On the right, the reality is a indulgent feast of delivery pizzas, showing the chaotic, uncurated truth of what I actually eat. This split reflects Langston Hughes’s exploration of dual identity and the masks we wear to meet societal expectations, revealing the tension between who we want others to see and who we truly are in private.<//>` :
+          who === "Kenzy" ? html`<${Ph}>My collage represents the difference between how I present myself online and who I am in real life. Online, I tend to show a more confident, outgoing, and fun version of myself, while in reality, I can be more reserved and overthink situations. This connects to Langston Hughes’ Theme for English B, which explores identity and how different experiences shape who we are. It also relates to Goffman’s front stage and back stage theory. Online is my front stage, where I carefully present myself to others, while real life represents my back stage, where I can be more authentic.<//>` :
           html`<${Ph}>[INDIVIDUAL AUTHORED: ~100 words — connect your piece to Hughes and one course concept]<//>`
         }
       </div>
